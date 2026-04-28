@@ -35,6 +35,12 @@ console: ## Login in console.
 install: ## Install dependencies without running the whole application.
 	${DC_RUN} composer install
 
+migrate: ## Apply Doctrine migrations.
+	${DC_EXEC} bin/console doctrine:migrations:migrate --no-interaction
+
+fixtures: ## Load Doctrine fixtures (purges existing data).
+	${DC_EXEC} bin/console doctrine:fixtures:load --no-interaction
+
 test: ## Run PHPUnit test suite. Pass extra args via c= (e.g. make test c=--testdox).
 	${DC_RUN} ./vendor/bin/phpunit $(c)
 

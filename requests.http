@@ -1,4 +1,4 @@
-### Calculate Price
+### Calculate Price — Iphone (100 €) + Germany 19% + D15 fixed coupon = 101.15 €
 POST http://127.0.0.1:8337/calculate-price
 Accept: application/json
 Content-Type: application/json
@@ -9,7 +9,69 @@ Content-Type: application/json
   "couponCode": "D15"
 }
 
-### Execute Purchase
+### Calculate Price — Iphone (100 €) + Greece 24%, no coupon = 124.00 €
+POST http://127.0.0.1:8337/calculate-price
+Accept: application/json
+Content-Type: application/json
+
+{
+  "product": 1,
+  "taxNumber": "GR123456789"
+}
+
+### Calculate Price — Iphone (100 €) + France 20% + P10 percent coupon = 108.00 €
+POST http://127.0.0.1:8337/calculate-price
+Accept: application/json
+Content-Type: application/json
+
+{
+  "product": 1,
+  "taxNumber": "FRAB123456789",
+  "couponCode": "P10"
+}
+
+### Calculate Price — 422: invalid tax number format
+POST http://127.0.0.1:8337/calculate-price
+Accept: application/json
+Content-Type: application/json
+
+{
+  "product": 1,
+  "taxNumber": "DE123"
+}
+
+### Calculate Price — 422: unknown country code in tax number
+POST http://127.0.0.1:8337/calculate-price
+Accept: application/json
+Content-Type: application/json
+
+{
+  "product": 1,
+  "taxNumber": "ZZ123456789"
+}
+
+### Calculate Price — 422: non-existent coupon
+POST http://127.0.0.1:8337/calculate-price
+Accept: application/json
+Content-Type: application/json
+
+{
+  "product": 1,
+  "taxNumber": "DE123456789",
+  "couponCode": "P50"
+}
+
+### Calculate Price — 422: non-existent product
+POST http://127.0.0.1:8337/calculate-price
+Accept: application/json
+Content-Type: application/json
+
+{
+  "product": 999,
+  "taxNumber": "DE123456789"
+}
+
+### Purchase — Iphone via PayPal, Italy 22% + D15 = 103.70 €
 POST http://127.0.0.1:8337/purchase
 Accept: application/json
 Content-Type: application/json
@@ -19,4 +81,47 @@ Content-Type: application/json
   "taxNumber": "IT12345678900",
   "couponCode": "D15",
   "paymentProcessor": "paypal"
+}
+
+### Purchase — Iphone via Stripe, Germany 19%, no coupon = 119.00 €
+POST http://127.0.0.1:8337/purchase
+Accept: application/json
+Content-Type: application/json
+
+{
+  "product": 1,
+  "taxNumber": "DE123456789",
+  "paymentProcessor": "stripe"
+}
+
+### Purchase — 422: Stripe rejects amounts under 100 € (Чехол 10 € + DE 19% = 11.90 €)
+POST http://127.0.0.1:8337/purchase
+Accept: application/json
+Content-Type: application/json
+
+{
+  "product": 3,
+  "taxNumber": "DE123456789",
+  "paymentProcessor": "stripe"
+}
+
+### Purchase — 422: unknown payment processor
+POST http://127.0.0.1:8337/purchase
+Accept: application/json
+Content-Type: application/json
+
+{
+  "product": 1,
+  "taxNumber": "DE123456789",
+  "paymentProcessor": "bitcoin"
+}
+
+### Purchase — 422: paymentProcessor field missing
+POST http://127.0.0.1:8337/purchase
+Accept: application/json
+Content-Type: application/json
+
+{
+  "product": 1,
+  "taxNumber": "DE123456789"
 }
