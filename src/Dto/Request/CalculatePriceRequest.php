@@ -7,15 +7,15 @@ namespace App\Dto\Request;
 use App\Validator\Constraint\ValidTaxNumber;
 use Symfony\Component\Validator\Constraints as Assert;
 
-final class CalculatePriceRequest
+final readonly class CalculatePriceRequest
 {
     public function __construct(
         #[Assert\NotNull, Assert\Positive]
-        public readonly int $product,
+        public int $product,
         #[Assert\NotBlank, ValidTaxNumber]
-        public readonly string $taxNumber,
+        public string $taxNumber,
         #[Assert\Length(max: 64)]
-        public readonly ?string $couponCode = null,
+        public ?string $couponCode = null,
     ) {
     }
 }

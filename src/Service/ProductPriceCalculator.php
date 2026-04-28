@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Dto\PriceQuote;
 use App\Entity\Coupon;
 use App\Enum\Country;
 use App\Enum\Entity\CouponType;
@@ -25,6 +26,11 @@ class ProductPriceCalculator
     /** @return numeric-string */
     public function calculatePrice(int $productId, ?string $couponCode, string $taxNumber): string
     {
+        return $this->quote($productId, $couponCode, $taxNumber)->totalPrice;
+    }
+
+    public function quote(int $productId, ?string $couponCode, string $taxNumber): PriceQuote
+    {
         $product = $this->productRepository->find($productId)
             ?? throw new UnprocessableEntityHttpException(\sprintf('Product with id %d not found.', $productId));
 
@@ -43,7 +49,9 @@ class ProductPriceCalculator
 
         // bcadd at RESULT_SCALE truncates extra digits — chosen over rounding so
         // displayed totals never exceed what bcmath actually computed.
-        return bcadd($afterTax, '0', self::RESULT_SCALE);
+        $totalPrice = bcadd($afterTax, '0', self::RESULT_SCALE);
+
+        return new PriceQuote($product, $coupon, $totalPrice);
     }
 
     /**

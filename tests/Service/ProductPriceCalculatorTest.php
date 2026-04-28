@@ -30,7 +30,7 @@ final class ProductPriceCalculatorTest extends TestCase
 
     /**
      * @return iterable<string, array{numeric-string, ?CouponType, ?numeric-string, string, numeric-string}>
-     * [productPrice, couponType (null = no coupon), couponValue, taxNumber, expected]
+     *                                                                                                       [productPrice, couponType (null = no coupon), couponValue, taxNumber, expected]
      */
     public static function priceCases(): iterable
     {

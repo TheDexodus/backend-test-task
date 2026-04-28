@@ -9,7 +9,6 @@ use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
-use const JSON_THROW_ON_ERROR;
 
 final class PurchaseControllerTest extends WebTestCase
 {
@@ -42,7 +41,7 @@ final class PurchaseControllerTest extends WebTestCase
         self::assertResponseHeaderSame('Content-Type', 'application/json');
         self::assertSame(
             ['price' => '116.56'],
-            json_decode((string) $this->client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR),
+            json_decode((string) $this->client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR),
         );
     }
 
@@ -60,7 +59,7 @@ final class PurchaseControllerTest extends WebTestCase
         ]);
 
         self::assertResponseIsSuccessful();
-        $body = json_decode((string) $this->client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
+        $body = json_decode((string) $this->client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR);
         self::assertSame('119.00', $body['price']);
     }
 
@@ -140,7 +139,7 @@ final class PurchaseControllerTest extends WebTestCase
             'POST',
             '/calculate-price',
             server: ['CONTENT_TYPE' => 'application/json'],
-            content: json_encode($payload, JSON_THROW_ON_ERROR),
+            content: json_encode($payload, \JSON_THROW_ON_ERROR),
         );
     }
 }

@@ -10,7 +10,8 @@ services:
         volumes:
             - .:/app:rw
         environment:
-            - APP_ENV=dev
+            - APP_ENV=${APP_ENV}
+            - APP_DEBUG=0
 
     database:
         image: postgres:${POSTGRES_VERSION}-alpine

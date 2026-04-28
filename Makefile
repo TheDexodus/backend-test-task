@@ -39,7 +39,7 @@ test: ## Run PHPUnit test suite. Pass extra args via c= (e.g. make test c=--test
 	${DC_RUN} ./vendor/bin/phpunit $(c)
 
 phpstan: ## Run PHPStan static analysis.
-	${DC_RUN} ./vendor/bin/phpstan analyse $(c)
+	${DC_RUN} ./vendor/bin/phpstan analyse --memory-limit=512M $(c)
 
 cs: ## Check coding style with PHP-CS-Fixer (no changes).
 	${DC_RUN} ./vendor/bin/php-cs-fixer fix --dry-run --diff $(c)
