@@ -35,6 +35,20 @@ console: ## Login in console.
 install: ## Install dependencies without running the whole application.
 	${DC_RUN} composer install
 
+test: ## Run PHPUnit test suite. Pass extra args via c= (e.g. make test c=--testdox).
+	${DC_RUN} ./vendor/bin/phpunit $(c)
+
+phpstan: ## Run PHPStan static analysis.
+	${DC_RUN} ./vendor/bin/phpstan analyse $(c)
+
+cs: ## Check coding style with PHP-CS-Fixer (no changes).
+	${DC_RUN} ./vendor/bin/php-cs-fixer fix --dry-run --diff $(c)
+
+cs-fix: ## Apply coding-style fixes with PHP-CS-Fixer.
+	${DC_RUN} ./vendor/bin/php-cs-fixer fix $(c)
+
+qa: cs phpstan test ## Run full QA suite: cs check, phpstan, tests.
+
 success-message:
 	@echo "You can now access the application at http://localhost:8337"
 	@echo "Good luck! 🚀"

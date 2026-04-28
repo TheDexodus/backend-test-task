@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Entity;
 
 use App\Enum\Entity\CouponType;
@@ -18,6 +20,7 @@ class Coupon
     #[ORM\Column(length: 16, enumType: CouponType::class)]
     private CouponType $type;
 
+    /** @var numeric-string */
     #[ORM\Column(type: 'decimal', precision: 10, scale: 2)]
     private string $value;
 
@@ -50,11 +53,13 @@ class Coupon
         return $this;
     }
 
+    /** @return numeric-string */
     public function getValue(): string
     {
         return $this->value;
     }
 
+    /** @param numeric-string $value */
     public function setValue(string $value): self
     {
         $this->value = $value;

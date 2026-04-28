@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Entity;
 
 use App\Repository\ProductRepository;
@@ -14,6 +16,7 @@ class Product
     #[ORM\Column(length: 255)]
     private string $name;
 
+    /** @var numeric-string */
     #[ORM\Column(type: 'decimal', precision: 10, scale: 2)]
     private string $price;
 
@@ -34,11 +37,13 @@ class Product
         return $this;
     }
 
+    /** @return numeric-string */
     public function getPrice(): string
     {
         return $this->price;
     }
 
+    /** @param numeric-string $price */
     public function setPrice(string $price): self
     {
         $this->price = $price;
